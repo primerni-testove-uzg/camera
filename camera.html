@@ -35,7 +35,7 @@ async function look() {
     const name = (bg[p.class] || p.class) + dir + near; 
     counts[name] = (counts[name] || 0) + 1;
   });
-  const names = Object.entries(counts).map(([n, c]) => c > 1 ? c + " " + n : n); 
+    const names = Object.entries(counts).map(([n, c]) => c > 1 ? c + " " + n.replace(/^\S+/, w => plural[w] || w) : n); 
     
   const text = names.length ? "Виждам: " + names.join(", ") : "Не разпознавам нищо.";
   document.getElementById("out").textContent = text;

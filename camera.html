@@ -47,6 +47,19 @@ async function look() {
     speechSynthesis.speak(say);
   }
 }
+async function readText() {
+  const cam = document.getElementById("cam");
+  const canvas = document.createElement("canvas");
+  canvas.width = cam.videoWidth;
+  canvas.height = cam.videoHeight;
+  canvas.getContext("2d").drawImage(cam, 0, 0);
+  const result = await Tesseract.recognize(canvas, "bul+eng");
+  const text = result.data.text.trim() || "Не виждам надпис.";
+  document.getElementById("out").textContent = text;
+  const say = new SpeechSynthesisUtterance(text);
+  say.lang = "bg-BG";
+  speechSynthesis.speak(say);
+}
 setInterval(look, 3000);
 document.body.onclick = () => {
   const say = new SpeechSynthesisUtterance("Камерата работи.");

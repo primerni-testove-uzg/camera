@@ -26,7 +26,10 @@ async function look() {
   const preds = await model.detect(document.getElementById("cam"));
     const counts = {};
   preds.filter(p => p.score > 0.5).forEach(p => {
-    const name = bg[p.class] || p.class;
+        const cam = document.getElementById("cam");
+    const cx = p.bbox[0] + p.bbox[2] / 2;
+    const dir = cx < cam.videoWidth / 3 ? " вляво" : cx > cam.videoWidth * 2 / 3 ? " вдясно" : " пред теб";
+    const name = (bg[p.class] || p.class) + dir; 
     counts[name] = (counts[name] || 0) + 1;
   });
   const names = Object.entries(counts).map(([n, c]) => c > 1 ? c + " " + n : n); 

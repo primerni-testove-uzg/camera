@@ -23,6 +23,7 @@ cocoSsd.load().then(m => {
 });
   let lastText = "";
 async function look() {
+  if (!model) return;
   const preds = await model.detect(document.getElementById("cam"));
     const counts = {};
   preds.filter(p => p.score > 0.5).forEach(p => {

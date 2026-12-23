@@ -20,6 +20,7 @@ const bg = { person:"човек", chair:"стол", couch:"диван", bed:"л�
 let model;
 cocoSsd.load().then(m => {
   model = m;
+});
   let lastText = "";
 async function look() {
   const preds = await model.detect(document.getElementById("cam"));

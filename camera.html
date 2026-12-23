@@ -13,6 +13,25 @@
   <script>
     navigator.mediaDevices.getUserMedia({ video: true })
       .then(stream => document.getElementById("cam").srcObject = stream);
+const bg = { person:"човек", chair:"стол", couch:"диван", bed:"легло",
+  "dining table":"маса", tv:"телевизор", laptop:"лаптоп", "cell phone":"телефон",
+  book:"книга", cup:"чаша", bottle:"бутилка", dog:"куче", cat:"котка",
+  car:"кола", bicycle:"велосипед", clock:"часовник", keyboard:"клавиатура" };
+let model;
+cocoSsd.load().then(m => {
+  model = m;
+  document.getElementById("out").textContent = "Готово, натисни бутона.";
+});
+document.getElementById("look").onclick = async () => {
+  const preds = await model.detect(document.getElementById("cam"));
+  const names = [...new Set(preds.filter(p => p.score > 0.5)
+    .map(p => bg[p.class] || p.class))];
+  const text = names.length ? "Виждам: " + names.join(", ") : "Не разпознавам нищо.";
+  document.getElementById("out").textContent = text;
+  const say = new SpeechSynthesisUtterance(text);
+  say.lang = "bg-BG";
+  speechSynthesis.speak(say);
+};
   </script>
 </body>
 </html>

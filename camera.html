@@ -30,7 +30,7 @@ async function look() {
     const cx = p.bbox[0] + p.bbox[2] / 2;
     const dir = cx < cam.videoWidth / 3 ? " вляво" : cx > cam.videoWidth * 2 / 3 ? " вдясно" : " пред теб";
     const near = p.bbox[3] > cam.videoHeight * 0.6 ? ", много близо" : p.bbox[3] > cam.videoHeight * 0.3 ? ", близо" : "";
-    const name = (bg[p.class] || p.class) + dir; 
+    const name = (bg[p.class] || p.class) + dir + near; 
     counts[name] = (counts[name] || 0) + 1;
   });
   const names = Object.entries(counts).map(([n, c]) => c > 1 ? c + " " + n : n); 

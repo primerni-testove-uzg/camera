@@ -11,7 +11,7 @@
  <button id="look">👁 Какво виждам?</button>
   <p id="out">...</p>
   <script>
-    navigator.mediaDevices.getUserMedia({ video: true })
+    navigator.mediaDevices.getUserMedia({ video: {facingMode: "user"} })
       .then(stream => document.getElementById("cam").srcObject = stream);
 const bg = { person:"човек", chair:"стол", couch:"диван", bed:"легло",
   "dining table":"маса", tv:"телевизор", laptop:"лаптоп", "cell phone":"телефон",
@@ -20,7 +20,7 @@ const bg = { person:"човек", chair:"стол", couch:"диван", bed:"л�
 let model;
 cocoSsd.load().then(m => {
   model = m;
-});
+}
   let lastText = "";
 async function look() {
   const preds = await model.detect(document.getElementById("cam"));

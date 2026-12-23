@@ -66,7 +66,12 @@ document.body.onclick = () => {
   say.lang = "bg-BG";
   speechSynthesis.speak(say);
 }; 
-document.body.ondblclick = readText;
+let lastTap = 0;
+document.body.ontouchend = () => {
+  const now = Date.now();
+  if (now - lastTap < 400) readText();
+  lastTap = now;
+}; 
   </script>
 </body>
 </html>

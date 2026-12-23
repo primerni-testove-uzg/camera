@@ -17,7 +17,7 @@
 const bg = { person:"човек", chair:"стол", couch:"диван", bed:"легло",
   "dining table":"маса", tv:"телевизор", laptop:"лаптоп", "cell phone":"телефон",
   book:"книга", cup:"чаша", bottle:"бутилка", dog:"куче", cat:"котка",
-  car:"кола", bicycle:"велосипед", clock:"часовник", keyboard:"клавиатура" };
+  car:"кола", bicycle:"велосипед", clock:"часовник", keyboard:"клавиатура, microwave:"микровълнова" };
 let model;
 cocoSsd.load().then(m => {
   model = m;
@@ -28,7 +28,7 @@ async function look() {
   if (!model) return;
   const preds = await model.detect(document.getElementById("cam"));
     const counts = {};
-  preds.filter(p => p.score > 0.5).forEach(p => {
+  preds.filter(p => p.score > 0.65).forEach(p => {
         const cam = document.getElementById("cam");
     const cx = p.bbox[0] + p.bbox[2] / 2;
     const dir = cx < cam.videoWidth / 3 ? " вляво" : cx > cam.videoWidth * 2 / 3 ? " вдясно" : " пред теб";

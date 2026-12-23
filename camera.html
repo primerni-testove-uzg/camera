@@ -54,7 +54,7 @@ async function readText() {
   canvas.height = cam.videoHeight;
   canvas.getContext("2d").drawImage(cam, 0, 0);
   const result = await Tesseract.recognize(canvas, "bul+eng");
-  const text = result.data.text.trim() || "Не виждам надпис.";
+    const text = result.data.confidence > 60 ? result.data.text.trim() : "Не виждам надпис."; 
   document.getElementById("out").textContent = text;
   const say = new SpeechSynthesisUtterance(text);
   say.lang = "bg-BG";

@@ -5,11 +5,11 @@
 <body>
   <h1>Камерата казва какво вижда</h1>
   <video id="cam" autoplay playsinline width="640"></video>
+ <button id="look">👁 Какво виждам?</button>
   <p id="out">...</p>
   <script>
     navigator.mediaDevices.getUserMedia({ video: true })
       .then(stream => document.getElementById("cam").srcObject = stream);
-<button id="look">👁 Какво виждам?</button>
   </script>
 </body>
 </html>

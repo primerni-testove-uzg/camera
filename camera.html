@@ -35,10 +35,12 @@ async function look() {
     speechSynthesis.speak(say);
   }
 }
-document.getElementById("look").onclick = () => {
-  look();
-  setInterval(look, 3000);
-};
+setInterval(look, 3000);
+document.body.onclick = () => {
+  const say = new SpeechSynthesisUtterance("Камерата работи.");
+  say.lang = "bg-BG";
+  speechSynthesis.speak(say);
+}; 
   </script>
 </body>
 </html>

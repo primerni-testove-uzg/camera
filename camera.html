@@ -11,7 +11,7 @@
  <button id="look">👁 Какво виждам?</button>
   <p id="out">...</p>
   <script>
-    navigator.mediaDevices.getUserMedia({ video: {facingMode: "user"} })
+    navigator.mediaDevices.getUserMedia({ video: {facingMode: "environment"} })
       .then(stream => document.getElementById("cam").srcObject = stream);
 const bg = { person:"човек", chair:"стол", couch:"диван", bed:"легло",
   "dining table":"маса", tv:"телевизор", laptop:"лаптоп", "cell phone":"телефон",

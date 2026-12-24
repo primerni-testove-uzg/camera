@@ -27,6 +27,9 @@ const plural = { човек:"души", стол:"стола", диван:"ди�
 async function look() {
   if (!model) return;
   const preds = await model.detect(document.getElementById("cam"));
+  const cam = document.getElementById("cam");
+  const danger = preds.some(p=>p.score>0.65&&pbbox[3]>cam.videoHeight*0.6);
+  if (danger) navigator.vibrate(200);
     const counts = {};
   preds.filter(p => p.score > 0.65).forEach(p => {
         const cam = document.getElementById("cam");
@@ -74,4 +77,4 @@ document.body.ontouchend = () => {
 }; 
   </script>
 </body>
-</html>
+</html>                                                                                                                                                                                                           

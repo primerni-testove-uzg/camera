@@ -1,80 +1,80 @@
 
-<!DOCTYPE html>
-<html lang="bg">
-<head><meta charset="utf-8"><title>Камерата казва</title>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-</head>
-<body>
-  <h1>Камерата казва какво вижда</h1>
-  <video id="cam" autoplay playsinline width="640"></video>
- <button id="look">👁 Какво виждам?</button>
-  <p id="out">...</p>
-  <script>
-    navigator.mediaDevices.getUserMedia({ video: {facingMode: "environment"} })
-      .then(stream => document.getElementById("cam").srcObject = stream);
-const bg = { person:"човек", chair:"стол", couch:"диван", bed:"легло",
-  "dining table":"маса", tv:"телевизор", laptop:"лаптоп", "cell phone":"телефон",
-  book:"книга", cup:"чаша", bottle:"бутилка", dog:"куче", cat:"котка",
-  car:"кола", bicycle:"велосипед", clock:"часовник", keyboard:"клавиатура" , microwave:"микровълнова" };
-let model;
-cocoSsd.load().then(m => {
-  model = m;
-});
-const plural = { човек:"души", стол:"стола", диван:"дивана", легло:"легла", маса:"маси", телевизор:"телевизора", лаптоп:"лаптопа", телефон:"телефона", книга:"книги", чаша:"чаши", бутилка:"бутилки", куче:"кучета", котка:"котки", кола:"коли", велосипед:"велосипеда", часовник:"часовника", клавиатура:"клавиатури" };
-  let lastText = "";
-async function look() {
-  if (!model) return;
-  const preds = await model.detect(document.getElementById("cam"));
-  const cam = document.getElementById("cam");
-  const danger = preds.some(p=>p.score>0.65&&pbbox[3]>cam.videoHeight*0.6);
-  if (danger) navigator.vibrate(200);
-    const counts = {};
-  preds.filter(p => p.score > 0.65).forEach(p => {
-        const cam = document.getElementById("cam");
-    const cx = p.bbox[0] + p.bbox[2] / 2;
-    const dir = cx < cam.videoWidth / 3 ? " вляво" : cx > cam.videoWidth * 2 / 3 ? " вдясно" : " пред теб";
-    const near = p.bbox[3] > cam.videoHeight * 0.6 ? ", много близо" : p.bbox[3] > cam.videoHeight * 0.3 ? ", близо" : "";
-    const name = (bg[p.class] || p.class) + dir + near; 
-    counts[name] = (counts[name] || 0) + 1;
+  <!DOCTYPE html>
+  <html lang="bg">
+  <head><meta charset="utf-8"><title>Камерата казва</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  </head>
+  <body>
+    <h1>Камерата казва какво вижда</h1>
+    <video id="cam" autoplay playsinline width="640"></video>
+  <button id="look">👁 Какво виждам?</button>
+    <p id="out">...</p>
+    <script>
+      navigator.mediaDevices.getUserMedia({ video: {facingMode: "environment"} })
+        .then(stream => document.getElementById("cam").srcObject = stream);
+  const bg = { person:"човек", chair:"стол", couch:"диван", bed:"легло",
+    "dining table":"маса", tv:"телевизор", laptop:"лаптоп", "cell phone":"телефон",
+    book:"книга", cup:"чаша", bottle:"бутилка", dog:"куче", cat:"котка",
+    car:"кола", bicycle:"велосипед", clock:"часовник", keyboard:"клавиатура" , microwave:"микровълнова" };
+  let model;
+  cocoSsd.load().then(m => {
+    model = m;
   });
-    const names = Object.entries(counts).map(([n, c]) => c > 1 ? c + " " + n.replace(/^\S+/, w => plural[w] || w) : n); 
-    
-  const text = names.length ? "Виждам: " + names.join(", ") : "Не разпознавам нищо.";
-  document.getElementById("out").textContent = text;
-  if (text !== lastText) {
-    lastText = text;
+  const plural = { човек:"души", стол:"стола", диван:"дивана", легло:"легла", маса:"маси", телевизор:"телевизора", лаптоп:"лаптопа", телефон:"телефона", книга:"книги", чаша:"чаши", бутилка:"бутилки", куче:"кучета", котка:"котки", кола:"коли", велосипед:"велосипеда", часовник:"часовника", клавиатура:"клавиатури" };
+    let lastText = "";
+  async function look() {
+    if (!model) return;
+    const preds = await model.detect(document.getElementById("cam"));
+    const cam = document.getElementById("cam");
+    const danger = preds.some(p=>p.score>0.65&&p.bbox[3]>cam.videoHeight*0.6);
+    if (danger) navigator.vibrate(200);
+      const counts = {};
+    preds.filter(p => p.score > 0.65).forEach(p => {
+          const cam = document.getElementById("cam");
+      const cx = p.bbox[0] + p.bbox[2] / 2;
+      const dir = cx < cam.videoWidth / 3 ? " вляво" : cx > cam.videoWidth * 2 / 3 ? " вдясно" : " пред теб";
+      const near = p.bbox[3] > cam.videoHeight * 0.6 ? ", много близо" : p.bbox[3] > cam.videoHeight * 0.3 ? ", близо" : "";
+      const name = (bg[p.class] || p.class) + dir + near; 
+      counts[name] = (counts[name] || 0) + 1;
+    });
+      const names = Object.entries(counts).map(([n, c]) => c > 1 ? c + " " + n.replace(/^\S+/, w => plural[w] || w) : n); 
+      
+    const text = names.length ? "Виждам: " + names.join(", ") : "Не разпознавам нищо.";
+    document.getElementById("out").textContent = text;
+    if (text !== lastText) {
+      lastText = text;
+      const say = new SpeechSynthesisUtterance(text);
+      say.lang = "bg-BG";
+      speechSynthesis.speak(say);
+    }
+  }
+  async function readText() {
+    const cam = document.getElementById("cam");
+    const canvas = document.createElement("canvas");
+    canvas.width = cam.videoWidth;
+    canvas.height = cam.videoHeight;
+    canvas.getContext("2d").drawImage(cam, 0, 0);
+    const result = await Tesseract.recognize(canvas, "bul+eng");
+      const text = result.data.confidence > 60 ? result.data.text.trim() : "Не виждам надпис."; 
+    document.getElementById("out").textContent = text;
     const say = new SpeechSynthesisUtterance(text);
     say.lang = "bg-BG";
     speechSynthesis.speak(say);
   }
-}
-async function readText() {
-  const cam = document.getElementById("cam");
-  const canvas = document.createElement("canvas");
-  canvas.width = cam.videoWidth;
-  canvas.height = cam.videoHeight;
-  canvas.getContext("2d").drawImage(cam, 0, 0);
-  const result = await Tesseract.recognize(canvas, "bul+eng");
-    const text = result.data.confidence > 60 ? result.data.text.trim() : "Не виждам надпис."; 
-  document.getElementById("out").textContent = text;
-  const say = new SpeechSynthesisUtterance(text);
-  say.lang = "bg-BG";
-  speechSynthesis.speak(say);
-}
-setInterval(look, 3000);
-document.body.onclick = () => {
-  const say = new SpeechSynthesisUtterance("Камерата работи.");
-  say.lang = "bg-BG";
-  speechSynthesis.speak(say);
-}; 
-let lastTap = 0;
-document.body.ontouchend = () => {
-  const now = Date.now();
-  if (now - lastTap < 400) readText();
-  lastTap = now;
-}; 
-  </script>
-</body>
-</html>                                                                                                                                                                                                           
+  setInterval(look, 3000);
+  document.body.onclick = () => {
+    const say = new SpeechSynthesisUtterance("Камерата работи.");
+    say.lang = "bg-BG";
+    speechSynthesis.speak(say);
+  }; 
+  let lastTap = 0;
+  document.body.ontouchend = () => {
+    const now = Date.now();
+    if (now - lastTap < 400) readText();
+    lastTap = now;
+  }; 
+    </script>
+  </body>
+  </html>
